@@ -34,7 +34,7 @@ After any exit, a **10-bar (2.5-hour) cooldown** prevents rapid re-entry churn.
 ## Accounting & Prize-Eligibility Safeguard
 
 - **Exact BigInt ledger tracking**: Mirrors the harness's integer pBTC balance, 0.3% fee math, and next-open fill timing across all assets, including handling skipped candles (`no_candle` expirations).
-- **Minimum-trade safeguard**: To guarantee at least 1 filled trade even in a pure bear or flat market (where no uptrend triggers), if zero trades have filled by elapsed step 283 (with a backup window through step 286), the bot buys the minimum 20% in ETH and closes it on the very next bar, limiting exposure to a single 15-minute candle.
+- **Minimum-trade safeguard**: To guarantee at least 1 filled trade even in a pure bear or flat market (where no uptrend triggers), if zero trades have filled by elapsed step 278 (with a backup window through step 286, accommodating up to 5 missing candles at the start of the window), the bot buys the minimum 20% in ETH (or any available asset from step 279 onward) and closes it on the very next bar, limiting exposure to a single 15-minute candle.
 
 ## Determinism & Constraints
 

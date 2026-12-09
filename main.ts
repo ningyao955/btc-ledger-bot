@@ -40,7 +40,7 @@ const MIN_TRADE_PCT = 20;         // protocol minimum order size
 const SELL_PCT = 100;             // close full position on exit
 
 const NO_NEW_ENTRY_AFTER_STEP = 272; // avoid paying 60 bps round-trip fees in the final 4 hours
-const SAFEGUARD_ELAPSED_STEP = 283;  // leave 5-step buffer for any missing BTC/asset candles near window end
+const SAFEGUARD_ELAPSED_STEP = 278;  // leave 10-step buffer (handles up to 5 missing candles at window start + fill/exit)
 const SAFEGUARD_MAX_STEP = 287;
 
 const HOLD = { action: 'hold' } as const;
@@ -74,7 +74,6 @@ interface AssetState {
 
 let btcBalance: bigint = START_PBTC;
 let filledTrades = 0;
-let stepsSeen = 0;
 let firstStepT = -1;
 let lastStepT = -1;
 
@@ -263,7 +262,6 @@ function decide(line: string): object {
 
   if (ts !== lastStepT) {
     if (firstStepT === -1) firstStepT = ts;
-    stepsSeen += 1;
     lastStepT = ts;
     expireStalePending(ts);
   }
